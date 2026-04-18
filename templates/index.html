@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Text Annotation Tool</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #f4f6f8;
+            text-align: center;
+        }
+
+        h2 {
+            margin-top: 20px;
+        }
+
+        form {
+            background: white;
+            padding: 20px;
+            margin: 20px auto;
+            width: 40%;
+            border-radius: 10px;
+            box-shadow: 0px 0px 10px rgba(0,0,0,0.1);
+        }
+
+        textarea {
+            width: 90%;
+            height: 80px;
+            padding: 10px;
+        }
+
+        select, button {
+            padding: 8px;
+            margin: 5px;
+        }
+
+        button {
+            background: #007bff;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #0056b3;
+        }
+
+        table {
+            margin: auto;
+            border-collapse: collapse;
+            width: 90%;
+            background: white;
+        }
+
+        th {
+            background: #007bff;
+            color: white;
+        }
+
+        th, td {
+            padding: 10px;
+            border: 1px solid #ddd;
+            text-align: center;
+        }
+
+        .delete {
+            color: red;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+
+<h2>Text Annotation Tool (CRUD)</h2>
+
+<!-- CREATE -->
+<form action="/submit" method="post">
+    <textarea name="text" placeholder="Enter text"></textarea><br><br>
+
+    <select name="label">
+        <option>Positive</option>
+        <option>Negative</option>
+        <option>Spam</option>
+    </select>
+
+    <select name="confidence">
+        <option>High</option>
+        <option>Medium</option>
+        <option>Low</option>
+    </select>
+
+    <br>
+
+    <label>
+        <input type="checkbox" name="review"> Needs Review
+    </label>
+
+    <br><br>
+
+    <button type="submit">Submit</button>
+</form>
+
+<h3>Dataset</h3>
+
+<table>
+    <tr>
+        <th>ID</th>
+        <th>Text</th>
+        <th>Label</th>
+        <th>Confidence</th>
+        <th>Review</th>
+        <th>Time</th>
+        <th>Update</th>
+        <th>Delete</th>
+    </tr>
+
+    {% for row in data %}
+    <tr>
+        <td>{{ row[0] }}</td>
+        <td>{{ row[1] }}</td>
+        <td>{{ row[2] }}</td>
+        <td>{{ row[3] }}</td>
+        <td>{{ row[4] }}</td>
+        <td>{{ row[5] }}</td>
+
+        <!-- UPDATE -->
+        <td>
+            <form action="/update/{{ row[0] }}" method="post">
+                <select name="label">
+                    <option>Positive</option>
+                    <option>Negative</option>
+                    <option>Spam</option>
+                </select>
+                <button type="submit">Update</button>
+            </form>
+        </td>
+
+        <!-- DELETE -->
+        <td>
+            <a class="delete" href="/delete/{{ row[0] }}">Delete</a>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+
+</body>
+</html>
